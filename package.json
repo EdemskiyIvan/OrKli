@@ -1,0 +1,13 @@
+{
+  "name": "orkli-med",
+  "version": "1.0.0",
+  "description": "Главная страница медицинской клиники ОрКли",
+  "scripts": {
+    "dev": "python3 -m http.server 5173",
+    "start": "python3 -m http.server 5173"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "private": true
+}
