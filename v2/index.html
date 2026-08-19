@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ОрКли: консультации специалистов, диагностика и медицинское сопровождение в Санкт-Петербурге.">
+  <title>ОрКли - версия главной v2</title>
+  <link rel="stylesheet" href="v2.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="v2-header">
+    <div class="shell nav-wrap">
+      <a class="v2-brand" href="/" aria-label="ОрКли, главная версия сайта"><span class="brand-symbol" aria-hidden="true">+</span><span>ОрКли</span></a>
+      <nav aria-label="Навигация версии v2">
+        <a href="#services">Услуги</a>
+        <a href="#clinic">О клинике</a>
+        <a href="#doctors">Врачи</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="nav-contact"><a href="tel:+78123210812">+7 (812) 321-08-12</a><a class="nav-cta" href="#appointment">Записаться</a></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <p class="kicker">Медицинская клиника на Васильевском острове</p>
+          <h1>Помощь,<br>которую <em>понимают.</em></h1>
+          <p class="hero-lead">Консультации врачей, диагностика и сопровождение пациента в одном месте.</p>
+          <div class="hero-actions"><a class="button primary" href="#appointment">Записаться</a><a class="text-link" href="#services">Выбрать услугу <span>→</span></a></div>
+        </div>
+        <figure class="hero-visual"><img src="/public/v2/orkli-v2-hero.png" alt="Врач консультирует пациента в светлом кабинете"></figure>
+      </div>
+      <div class="shell trust-row" aria-label="Ключевая информация"><p>Санкт-Петербург</p><p>Средний проспект, 48/27</p><p>Консультации, диагностика, процедуры</p></div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="shell">
+        <div class="heading-stack"><h2>Начните с того,<br><em>что волнует сейчас.</em></h2><p>Администратор поможет выбрать специалиста, если вы не уверены в нужном направлении.</p></div>
+        <div class="service-grid">
+          <a class="service-tile service-main" href="/services/terapiya/"><span>Первичный приём</span><strong>Терапия</strong><small>Консультация, первичная диагностика и маршрут к специалистам</small><i>→</i></a>
+          <a class="service-tile service-teal" href="/services/uzi/"><span>Исследования</span><strong>УЗИ и диагностика</strong><small>Обследования по основным направлениям</small><i>→</i></a>
+          <a class="service-tile" href="/services/kardiologiya/"><strong>Кардиология</strong><i>→</i></a>
+          <a class="service-tile" href="/services/gastroenterologiya/"><strong>Гастроэнтерология</strong><i>→</i></a>
+          <a class="service-tile service-more" href="/services/"><span>Все направления</span><strong>Каталог услуг</strong><i>→</i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="clinic" id="clinic">
+      <div class="shell clinic-layout">
+        <figure class="clinic-photo"><img src="/public/orkli-consultation.png" alt="Консультация пациента в клинике ОрКли"></figure>
+        <div class="clinic-copy">
+          <h2>Спокойный маршрут<br>к <em>решению вопроса.</em></h2>
+          <p>ОрКли объединяет специалистов разных направлений, диагностические возможности и процедуры. Мы объясняем порядок приёма и помогаем организовать визит.</p>
+          <dl><div><dt>В одном месте</dt><dd>Консультации и обследования</dd></div><div><dt>Понятно заранее</dt><dd>Подготовка и стоимость до записи</dd></div></dl>
+          <a class="text-link" href="/about/">О клинике <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="doctors" id="doctors">
+      <div class="shell doctors-layout">
+        <div class="heading-stack"><p class="kicker">Специалисты</p><h2>Врачи, которым<br><em>можно доверять.</em></h2><p>Выберите направление, а мы поможем записаться к подходящему специалисту.</p><a class="text-link" href="/doctors/">Все специалисты <span>→</span></a></div>
+        <div class="doctor-grid">
+          <article><img src="/public/doctors/doctor-elena.png" alt="Специалист клиники ОрКли"><div><p>Консультации и диагностика</p><h3>Врач клиники ОрКли</h3></div></article>
+          <article><img src="/public/doctors/doctor-alexey.png" alt="Специалист клиники ОрКли"><div><p>Приём по направлениям</p><h3>Врач клиники ОрКли</h3></div></article>
+          <article><img src="/public/doctors/doctor-maria.png" alt="Специалист клиники ОрКли"><div><p>Плановые консультации</p><h3>Врач клиники ОрКли</h3></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="appointment" id="appointment">
+      <div class="shell appointment-layout">
+        <div><h2>Оставьте заявку,<br><em>мы перезвоним.</em></h2><p>Уточним цель визита, подскажем направление и удобное время.</p></div>
+        <form class="v2-form" novalidate>
+          <label>Ваше имя<input name="name" required placeholder="Как к вам обращаться"></label>
+          <label>Телефон<input name="phone" required type="tel" placeholder="+7 (___) ___-__-__"></label>
+          <label>Услуга или вопрос<textarea name="question" rows="3" placeholder="Например, консультация кардиолога"></textarea></label>
+          <label class="consent"><input type="checkbox" required><span>Я согласен(а) на обработку персональных данных.</span></label>
+          <button class="button primary" type="submit">Отправить заявку</button>
+          <p class="form-message" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts"><div class="shell footer-grid"><a class="v2-brand light" href="/"><span class="brand-symbol" aria-hidden="true">+</span><span>ОрКли</span></a><p>Санкт-Петербург<br>Средний проспект, 48/27</p><p><a href="tel:+78123210812">+7 (812) 321-08-12</a><br><a href="mailto:info@orkli.ru">info@orkli.ru</a></p><p>Информация на сайте носит справочный характер и не заменяет консультацию врача.</p></div></footer>
+  <script src="v2.js"></script>
+</body>
+</html>
