@@ -7,6 +7,8 @@ LINK=$(mktemp -d); [ -d dist/.vercel ] && cp -R dist/.vercel "$LINK/"
 rm -rf dist && mkdir -p dist/v2
 [ -d "$LINK/.vercel" ] && cp -R "$LINK/.vercel" dist/
 git archive "$V1" | tar -x -C dist --exclude=package.json
+python3 scripts/make-v1.py
+OUT="$PWD/dist" V1=1 node scripts/gen-pages.mjs
 for f in index.html app.js content.js inner.js inner.css styles.css about blog contacts doctors documents prices promo services public; do cp -R "$f" dist/v2/; done
 python3 - <<'PY'
 import re,glob

@@ -3,12 +3,12 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { promos, articles } = require('../content.js');
-const root = new URL('..', import.meta.url).pathname;
+const root = process.env.OUT ? process.env.OUT.replace(/\/?$/, '/') : new URL('..', import.meta.url).pathname;
 const ORIGIN = 'https://orkli.ru';
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 function shell({ title, description, page, slug }) {
-  return `<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="description" content="${esc(description)}"><title>${esc(title)}</title><link rel="icon" type="image/svg+xml" href="/public/brand/mark.svg"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/inner.css"></head><body data-page="${page}"${slug ? ` data-slug="${slug}"` : ''}><div id="app"></div><script src="/content.js"></script><script src="/inner.js"></script></body></html>\n`;
+  return `<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="description" content="${esc(description)}"><title>${esc(title)}</title>${process.env.V1 ? '' : '<link rel="icon" type="image/svg+xml" href="/public/brand/mark.svg">'}<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/inner.css"></head><body data-page="${page}"${slug ? ` data-slug="${slug}"` : ''}><div id="app"></div><script src="/content.js"></script><script src="/inner.js"></script></body></html>\n`;
 }
 function write(path, html) { mkdirSync(root + path, { recursive: true }); writeFileSync(root + path + 'index.html', html); }
 
