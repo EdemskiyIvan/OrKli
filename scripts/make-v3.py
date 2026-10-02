@@ -1,11 +1,10 @@
 # v3: копия v2 в сине-голубой палитре с упрощённым логотипом. Запускается из build-compare.sh после сборки dist/v2
 import re,glob,shutil,os
 shutil.rmtree('dist/v3',ignore_errors=True); shutil.copytree('dist/v2','dist/v3')
-HEX={'4048d9':'1f5fd6','161a42':'0b2447','0f1235':'081a36','2a2f66':'1d3f6e','3037b8':'1749b8','c3c8ff':'8fd3fb','d9dcff':'c4e6fd','dfe2ff':'d3eafc','eff1ff':'eaf4fe','fafaff':'f9fbff','dfe2f3':'dbe6f3','5b6085':'546a85',
-'f8f9ff':'f6faff','f2f4ff':'eef6ff','f4f5ff':'f2f8ff','f6f7ff':'f4f9ff','f3f5ff':'f0f7ff','f0f2ff':'ecf5ff','eef0ff':'e9f3ff','e8ebff':'e2f0fd','e9ecff':'e4f1fd','e1e4fb':'d9eaf9','dde1fb':'d4e8f8','dde0f8':'d3e6f6','dce0f8':'d2e6f7','dbdff7':'d0e4f6','e4e7ff':'dcedfd',
-'ccd1ef':'c9dcee','c8cdee':'c5d9ec','d0d5f2':'cfe1f2','ccd1ee':'c9dcee','c6cbed':'c3d8ec','c6cbf0':'c4d9ee','c4c9ec':'c1d6ea','bec4ea':'bcd2e8','bfc5f5':'b9d8f5','aeb6ee':'a8cdee','9aa0d0':'8aa9cb','8a92ee':'6fb8f0','6c7199':'6a86a8','565c85':'4b6485','d3d7ee':'d1e1f0',
-'ff7a59':'29a8ee','fff7f3':'f1f8ff','edcdbd':'cfe3f5'}
-RGB={(22,26,66):(11,36,71),(14,17,53):(8,26,54),(48,54,170):(23,73,184),(10,12,34):(6,18,40),(17,21,60):(9,31,65),(246,247,255):(247,250,255),(250,250,255):(249,251,255),(223,226,243):(219,230,243),(48,55,184):(23,73,184)}
+HEX={'4d2db3':'2586c7','1c1244':'0f2c47','140c33':'0a2036','33237a':'1c4a74','3b229a':'1b6aa3','cdbffa':'a9d9f5','e3dafc':'cfeafa','e6defb':'d6ecfa','f3effd':'ecf6fd','fbf9ff':'f8fbfe','e6e0f3':'dce8f2','655a85':'566b80',
+'f9f6ff':'f5fafe','f4f0ff':'eef6fc','f6f3ff':'f1f8fd','f7f4ff':'f3f9fd','f5f1ff':'eff7fc','f2eeff':'ebf5fc','f0ecff':'e8f3fb','ede6ff':'e1f0fa','eee8ff':'e3f1fa','e6def9':'d8eaf8','e2d9f8':'d3e8f6','e1d8f6':'d2e6f5','e0d7f7':'d1e6f6','ded5f5':'cfe3f3','e9e1ff':'dbedfa',
+'d3cbee':'cadcea','cfc6ec':'c6d9e8','d6cef1':'cde0ee','d3cbed':'cadcea','cdc4eb':'c4d7e7','cdc4ef':'c5d9ea','cbc2ea':'c2d5e6','c6bce8':'bcd2e5','c8bcf4':'bcd8f0','b9aaec':'a9cdeb','a094cd':'8aa8c4','9b84ec':'6fb4e8','7a6e9c':'6a8299','625887':'4c6479','d9d2ec':'d2e1ee','2f2754':'1f3a52'}
+RGB={(28,18,68):(15,44,71),(20,12,51):(10,32,54),(59,34,154):(27,106,163),(14,8,34):(7,24,41),(24,15,60):(12,38,64),(247,245,255):(248,251,254),(251,249,255):(248,251,254),(230,224,243):(220,232,242)}
 PATHS=('<path class="bm-red" fill="#e63232" d="M7 263A350 350 0 0 0 707 263H492V317H632A280 280 0 0 1 82 317H223V263Z"/>'
  '<path class="bm-blue" fill="#52aeea" d="M357 10C420 95 420 425 357 508 294 425 294 95 357 10Z"/>')
 MARK='<svg class="brand-mark" viewBox="0 0 714 614" fill="none" aria-hidden="true">'+PATHS+'</svg>'
@@ -21,5 +20,5 @@ for f in glob.glob('dist/v3/**/*',recursive=True):
 open('dist/v3/public/brand/mark.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 754 654">'+PATHS+'</svg>')
 open('dist/v3/styles.css','a').write("""
 .brand-mark { width: 54px; height: 46px; transform: none; }
-.brand-name { background: #2a86c8; color: #fff; padding: 3px 10px 5px; border-radius: 4px; font-size: 24px; letter-spacing: -.035em; }
+.brand-name { background: #2586c7; color: #fff; padding: 3px 10px 5px; border-radius: 4px; font-size: 24px; letter-spacing: -.035em; }
 """)
