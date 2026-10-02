@@ -6,8 +6,9 @@ HEX={'4048d9':'1f5fd6','161a42':'0b2447','0f1235':'081a36','2a2f66':'1d3f6e','30
 'ccd1ef':'c9dcee','c8cdee':'c5d9ec','d0d5f2':'cfe1f2','ccd1ee':'c9dcee','c6cbed':'c3d8ec','c6cbf0':'c4d9ee','c4c9ec':'c1d6ea','bec4ea':'bcd2e8','bfc5f5':'b9d8f5','aeb6ee':'a8cdee','9aa0d0':'8aa9cb','8a92ee':'6fb8f0','6c7199':'6a86a8','565c85':'4b6485','d3d7ee':'d1e1f0',
 'ff7a59':'29a8ee','fff7f3':'f1f8ff','edcdbd':'cfe3f5'}
 RGB={(22,26,66):(11,36,71),(14,17,53):(8,26,54),(48,54,170):(23,73,184),(10,12,34):(6,18,40),(17,21,60):(9,31,65),(246,247,255):(247,250,255),(250,250,255):(249,251,255),(223,226,243):(219,230,243),(48,55,184):(23,73,184)}
-MARK=('<svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><mask id="orkliM"><rect width="64" height="64" fill="#fff"/><circle cx="52" cy="32" r="12.500" fill="#000"/></mask></defs>'
- '<circle class="bm-ring" cx="26" cy="32" r="18" stroke="#1f5fd6" stroke-width="8" mask="url(#orkliM)"/><path class="bm-plus" d="M52 24.500v15M44.500 32h15" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/></svg>')
+PATHS=('<path class="bm-red" fill="#e63232" d="M7 263A350 350 0 0 0 707 263H492V317H632A280 280 0 0 1 82 317H223V263Z"/>'
+ '<path class="bm-blue" fill="#52aeea" d="M357 10C420 95 420 425 357 508 294 425 294 95 357 10Z"/>')
+MARK='<svg class="brand-mark" viewBox="0 0 714 614" fill="none" aria-hidden="true">'+PATHS+'</svg>'
 def rgb(m):
     n=tuple(int(x) for x in re.split(r'\s*,\s*',m.group(1))); n=RGB.get(n,n); return f'rgba({n[0]},{n[1]},{n[2]},{m.group(2)})'
 for f in glob.glob('dist/v3/**/*',recursive=True):
@@ -17,4 +18,8 @@ for f in glob.glob('dist/v3/**/*',recursive=True):
     s=re.sub(r'rgba\(\s*(\d+\s*,\s*\d+\s*,\s*\d+)\s*,\s*([^)]+)\)',rgb,s)
     s=re.sub(r'<svg class="brand-mark".*?</svg>',MARK,s)
     open(f,'w').write(s)
-open('dist/v3/public/brand/mark.svg','w').write(MARK.replace('<svg class="brand-mark" viewBox="0 0 64 64"','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"').replace(' class="bm-ring"','').replace(' class="bm-plus"',''))
+open('dist/v3/public/brand/mark.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 754 654">'+PATHS+'</svg>')
+open('dist/v3/styles.css','a').write("""
+.brand-mark { width: 54px; height: 46px; transform: none; }
+.brand-name { background: #2a86c8; color: #fff; padding: 3px 10px 5px; border-radius: 4px; font-size: 24px; letter-spacing: -.035em; }
+""")
