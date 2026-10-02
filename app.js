@@ -54,3 +54,10 @@ document.querySelectorAll('.js-form').forEach((form) => {
     form.reset();
   });
 });
+
+(function renderHomeTeasers() {
+  if (typeof promos === 'undefined') return;
+  const p = document.querySelector('[data-home-promos]'), a = document.querySelector('[data-home-articles]');
+  if (p) p.innerHTML = promos.slice(0, 2).map(x => `<a class="promo-card" href="/promo/${x.slug}/"><div class="promo-top"><span class="tag">${x.tag}</span><small>до ${formatDate(x.until)}</small></div><h3>${x.title}</h3><p>${x.lead}</p><ul>${x.includes.map(i => `<li>${i}</li>`).join('')}</ul><b>Подробнее <i>→</i></b></a>`).join('');
+  if (a) a.innerHTML = articles.slice(0, 3).map(x => `<a class="article-card" href="/blog/${x.slug}/"><div class="article-meta"><span class="tag">${x.category}</span><small>${formatDate(x.date)} · ${x.read} мин</small></div><h3>${x.title}</h3><p>${x.lead}</p><b>Читать <i>→</i></b></a>`).join('');
+})();

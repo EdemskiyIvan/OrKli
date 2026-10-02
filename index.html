@@ -5,22 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Многопрофильная медицинская клиника ОрКли в Санкт-Петербурге." />
     <title>ОрКли — многопрофильная медицинская клиника</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/svg+xml" href="/public/brand/mark.svg"><link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <a class="skip-link" href="#content">Перейти к содержанию</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="#top" aria-label="ОрКли — на главную">
-          <span class="brand-mark" aria-hidden="true"><i></i><b></b></span>
+          <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="orkliG" x1="10" y1="10" x2="52" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#5b63ff"/><stop offset="1" stop-color="#2d31b0"/></linearGradient></defs><path class="bm-ring" d="M51.5 33.6A19.5 19.5 0 1 1 33 14.5" stroke="url(#orkliG)" stroke-width="9" stroke-linecap="round"/><path class="bm-plus" d="M49.5 8.5v13M43 15h13" stroke="#ff7a59" stroke-width="5.5" stroke-linecap="round"/></svg>
           <span class="brand-name">ОрКли</span>
         </a>
 
         <nav class="desktop-nav" aria-label="Главная навигация">
           <a class="active" href="#top">Главная</a>
           <a href="/services/">Услуги</a>
+          <a href="/promo/">Акции</a>
           <a href="/about/">О клинике</a>
           <a href="/doctors/">Врачи</a>
+          <a href="/blog/">Блог</a>
           <a href="/contacts/">Контакты</a>
         </nav>
 
@@ -36,7 +38,7 @@
         </div>
       </div>
       <nav class="mobile-nav" aria-label="Мобильная навигация">
-        <a href="#top">Главная</a><a href="/services/">Услуги</a><a href="/about/">О клинике</a><a href="/doctors/">Врачи</a><a href="/contacts/">Контакты</a>
+        <a href="#top">Главная</a><a href="/services/">Услуги</a><a href="/promo/">Акции</a><a href="/about/">О клинике</a><a href="/doctors/">Врачи</a><a href="/blog/">Блог</a><a href="/contacts/">Контакты</a>
       </nav>
     </header>
 
@@ -153,6 +155,20 @@
         </div>
       </section>
 
+      <section class="home-teaser section" aria-labelledby="promo-title">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><span></span>Акции и предложения</p>
+              <h2 id="promo-title">Программы по<br /><em>специальным условиям</em></h2>
+            </div>
+            <p>Комплексные программы на консультации и диагностику. Состав, срок действия и условия — на странице каждой акции.</p>
+          </div>
+          <div class="promo-grid" data-home-promos></div>
+          <p style="margin:28px 0 0"><a class="text-button" href="/promo/">Все акции <span>→</span></a></p>
+        </div>
+      </section>
+
       <section class="diagnostics section" aria-labelledby="diagnostics-title">
         <div class="container diagnostics-layout">
           <div class="diagnostics-copy">
@@ -185,6 +201,20 @@
             <article class="specialist-card"><div class="specialist-visual doctor-three"><span>03</span><i aria-hidden="true">+</i></div><div class="specialist-info"><p>Ультразвуковая диагностика</p><h3>Специалист<br />клиники ОрКли</h3><small>Информация о специалисте и опыте размещается после подтверждения клиникой.</small><button class="link-button js-appointment" type="button">Записаться <span>→</span></button></div></article>
           </div>
           <p class="specialists-note">Карточки специалистов редактируются через CMS и связываются с направлениями и услугами.</p>
+        </div>
+      </section>
+
+      <section class="home-teaser section" aria-labelledby="blog-title">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><span></span>Блог</p>
+              <h2 id="blog-title">Полезно знать<br /><em>до визита к врачу</em></h2>
+            </div>
+            <p>Подготовка к исследованиям, понятные объяснения и советы специалистов — без сложных терминов.</p>
+          </div>
+          <div class="article-grid" data-home-articles></div>
+          <p style="margin:28px 0 0"><a class="text-button" href="/blog/">Все статьи <span>→</span></a></p>
         </div>
       </section>
 
@@ -226,9 +256,9 @@
 
     <footer class="site-footer" id="documents">
       <div class="container footer-top">
-        <a class="brand brand-light" href="#top" aria-label="ОрКли — на главную"><span class="brand-mark" aria-hidden="true"><i></i><b></b></span><span class="brand-name">ОрКли</span></a>
+        <a class="brand brand-light" href="#top" aria-label="ОрКли — на главную"><svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="bm-ring" d="M51.5 33.6A19.5 19.5 0 1 1 33 14.5" stroke="url(#orkliG)" stroke-width="9" stroke-linecap="round"/><path class="bm-plus" d="M49.5 8.5v13M43 15h13" stroke="#ff7a59" stroke-width="5.5" stroke-linecap="round"/></svg><span class="brand-name">ОрКли</span></a>
         <div><b>Услуги</b><a href="/services/">Направления клиники</a><a href="/services/laboratornaya-diagnostika/">Диагностика</a><a href="/prices/">Популярные услуги</a></div>
-        <div><b>Пациентам</b><a href="#recording-title">Как записаться</a><a href="/documents/">Документы</a><a href="/documents/">Политика конфиденциальности</a></div>
+        <div><b>Пациентам</b><a href="/promo/">Акции и предложения</a><a href="/blog/">Блог</a><a href="#recording-title">Как записаться</a><a href="/documents/">Документы</a><a href="/documents/">Политика конфиденциальности</a></div>
         <div><b>Контакты</b><a href="tel:+78123210812">+7 (812) 321-08-12</a><a href="mailto:info@orkli.ru">info@orkli.ru</a><span>Санкт-Петербург,<br />Средний проспект, д. 48/27</span></div>
       </div>
       <div class="container footer-bottom"><span>© ОрКли, 2026</span><span id="consent">Информация на сайте носит справочный характер и не является медицинской консультацией.</span></div>
@@ -255,6 +285,7 @@
         </form>
       </div>
     </div>
+    <script src="content.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

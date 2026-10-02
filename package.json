@@ -4,7 +4,8 @@
   "description": "Главная страница медицинской клиники ОрКли",
   "scripts": {
     "dev": "python3 -m http.server 5173",
-    "start": "python3 -m http.server 5173"
+    "start": "python3 -m http.server 5173",
+    "pages": "node scripts/gen-pages.mjs"
   },
   "keywords": [],
   "author": "",
