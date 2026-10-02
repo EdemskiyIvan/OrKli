@@ -1,5 +1,5 @@
 #!/bin/bash
-# Собирает dist/: v1 (первый коммит) в корне, текущая версия — в /v2/. Для сравнения на Vercel.
+# Собирает dist/: v1 (первый коммит) в корне, v2 (индиго) в /v2/, v3 (сине-голубая) в /v3/. Для сравнения на Vercel.
 set -e
 cd "$(dirname "$0")/.."
 V1=${V1:-8183324}
@@ -21,4 +21,5 @@ for f in glob.glob('dist/v2/**/*',recursive=True):
     if f.endswith('.html'): s=s.replace('<meta charset="UTF-8"','<meta name="robots" content="noindex"><meta charset="UTF-8"',1)
     open(f,'w').write(s)
 PY
-echo '{"outputDirectory":".","buildCommand":"","framework":null,"redirects":[{"source":"/v2","destination":"/v2/"}]}' > dist/vercel.json
+python3 scripts/make-v3.py
+echo '{"outputDirectory":".","buildCommand":"","framework":null,"redirects":[{"source":"/v2","destination":"/v2/"},{"source":"/v3","destination":"/v3/"}]}' > dist/vercel.json
