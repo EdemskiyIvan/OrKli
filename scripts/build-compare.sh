@@ -1,0 +1,20 @@
+#!/bin/bash
+# Собирает dist/: v1 (первый коммит) в корне, текущая версия — в /v2/. Для сравнения на Vercel.
+set -e
+cd "$(dirname "$0")/.."
+V1=${V1:-8183324}
+rm -rf dist && mkdir -p dist/v2
+git archive "$V1" | tar -x -C dist --exclude=package.json
+for f in index.html app.js content.js inner.js inner.css styles.css about blog contacts doctors documents prices promo services public; do cp -R "$f" dist/v2/; done
+python3 - <<'PY'
+import re,glob
+for f in glob.glob('dist/v2/**/*',recursive=True):
+    if not f.endswith(('.html','.js','.css')): continue
+    s=open(f).read()
+    s=re.sub(r'(href|src)="/(?!/)',r'\1="/v2/',s)
+    s=re.sub(r'(href|src)="(styles\.css|app\.js|content\.js|public/)',r'\1="/v2/\2',s)
+    s=s.replace("'/public/","'/v2/public/")
+    if f.endswith('.html'): s=s.replace('<meta charset="UTF-8"','<meta name="robots" content="noindex"><meta charset="UTF-8"',1)
+    open(f,'w').write(s)
+PY
+echo '{"redirects":[{"source":"/v2","destination":"/v2/"}]}' > dist/vercel.json
