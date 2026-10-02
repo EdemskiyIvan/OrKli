@@ -81,30 +81,8 @@ h1 em, h2 em { font-style: normal; color: var(--accent); }
 .direction-card.featured small { color: rgba(255,255,255,.72); }
 .direction-card i { position: absolute; right: 20px; bottom: 19px; color: var(--accent); font-size: 17px; font-style: normal; }
 .direction-card.featured i { color: white; }
-.direction-icon { width: 33px; height: 33px; position: relative; display: block; color: var(--accent); }
+.direction-icon { width: 38px; height: 38px; display: block; color: var(--accent); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .featured .direction-icon { color: white; }
-.direction-icon::before, .direction-icon::after { content: ""; position: absolute; box-sizing: border-box; }
-.icon-stomach::before { border: 2px solid currentColor; width: 20px; height: 26px; border-radius: 45% 50% 47% 44%; left: 7px; top: 2px; border-right-color: transparent; transform: rotate(-18deg); }
-.icon-stomach::after { width: 15px; height: 15px; border-top: 2px solid currentColor; border-left: 2px solid currentColor; left: 2px; top: 0; border-radius: 6px 0 0; }
-.icon-kidney::before { width: 23px; height: 29px; left: 4px; top: 1px; border: 2px solid currentColor; border-radius: 50% 40% 52% 48%; transform: rotate(34deg); }
-.icon-kidney::after { height: 13px; border-left: 2px solid currentColor; left: 16px; top: 10px; transform: rotate(-25deg); }
-.icon-cross::before { width: 30px; height: 10px; left: 2px; top: 11px; background: currentColor; border-radius: 2px; }
-.icon-cross::after { width: 10px; height: 30px; left: 12px; top: 1px; background: currentColor; border-radius: 2px; }
-.icon-heart::before { width: 23px; height: 23px; left: 4px; top: 4px; border: 2px solid currentColor; border-radius: 13px 13px 5px 5px; transform: rotate(45deg); border-top: 0; border-left: 0; }
-.icon-heart::after { width: 14px; height: 14px; left: 5px; top: 6px; border-radius: 50% 50% 0 0; border: 2px solid currentColor; border-bottom: 0; transform: rotate(-15deg); }
-.icon-pulse::before { width: 31px; height: 20px; left: 1px; top: 6px; border-bottom: 2px solid currentColor; clip-path: polygon(0 45%, 25% 45%, 34% 0, 48% 100%, 58% 45%, 100% 45%, 100% 55%, 54% 55%, 47% 94%, 33% 20%, 29% 55%, 0 55%); background: currentColor; }
-.icon-flower::before { width: 24px; height: 24px; top: 4px; left: 4px; border: 2px solid currentColor; border-radius: 48% 52% 45% 55%; box-shadow: 7px -7px 0 -2px var(--paper), 7px -7px 0 0 currentColor; transform: rotate(25deg); }
-.icon-skin::before { width: 24px; height: 24px; left: 4px; top: 3px; border: 2px solid currentColor; border-radius: 48% 52% 50% 45%; }
-.icon-skin::after { width: 9px; height: 9px; left: 12px; top: 10px; border-radius: 50%; background: currentColor; box-shadow: -8px 6px 0 -2px currentColor, 6px -7px 0 -2px currentColor; }
-.icon-drop::before { width: 22px; height: 28px; left: 5px; top: 1px; border: 2px solid currentColor; border-radius: 55% 45% 55% 45%; transform: rotate(45deg); }
-.icon-ribbon::before { width: 19px; height: 28px; left: 8px; top: 1px; border: 2px solid currentColor; border-radius: 48% 48% 50% 50%; transform: rotate(-34deg); }
-.icon-ribbon::after { width: 14px; height: 22px; left: 10px; top: 12px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(35deg); }
-.icon-test::before { width: 14px; height: 27px; left: 9px; top: 2px; border: 2px solid currentColor; border-radius: 2px 2px 8px 8px; }
-.icon-test::after { width: 11px; height: 8px; left: 10.5px; top: 17px; background: currentColor; border-radius: 0 0 5px 5px; }
-.icon-scan::before { width: 26px; height: 22px; left: 3px; top: 5px; border: 2px solid currentColor; border-radius: 50%; }
-.icon-scan::after { width: 11px; height: 11px; border-radius: 50%; background: currentColor; left: 11px; top: 11px; opacity: .45; }
-.icon-chart::before { width: 28px; height: 24px; left: 2px; top: 3px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; }
-.icon-chart::after { width: 22px; height: 14px; left: 6px; top: 7px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: skewY(-29deg) rotate(-28deg); }
 .directions-footer { display: flex; gap: 18px; align-items: center; justify-content: center; padding-top: 29px; color: var(--muted); font-size: 14px; }
 .directions-footer p { margin: 0; }
 
