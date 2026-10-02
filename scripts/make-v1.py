@@ -22,7 +22,7 @@ wr('dist/app.js',rd('app.js')); wr('dist/content.js',rd('content.js'))
 s=git('styles.css').replace('.mobile-nav.is-open { transform: translateY(0); }','.mobile-nav { visibility: hidden; flex-wrap: wrap; }\n  .mobile-nav.is-open { transform: translateY(0); visibility: visible; }')
 blk=rd('styles.css'); blk=blk[blk.index('/* Акции и блог'):]
 def back(t):
-    for a,b in [('var(--accent)','var(--teal)'),('#cdbffa','#a7e6df'),('#cfc6ec','#c0d7d5'),('rgba(28,18,68,','rgba(18,61,70,'),('#1c1244','#0f3a44'),('#3b229a','#176664'),('rgba(59,34,154,','rgba(23,102,100,'),('#cdc4ef','#c4d8d6'),('#ded5f5','#d4e8e5'),('#2f2754','#1d4a52')]: t=t.replace(a,b)
+    for a,b in [('var(--accent)','var(--teal)'),('#8cc6f4','#a7e6df'),('#c6d9e8','#c0d7d5'),('rgba(12,42,84,','rgba(18,61,70,'),('#0c2a54','#0f3a44'),('#1858b8','#176664'),('rgba(24,88,184,','rgba(23,102,100,'),('#c5d9ea','#c4d8d6'),('#cfe3f3','#d4e8e5'),('#1f3a52','#1d4a52')]: t=t.replace(a,b)
     return t
 wr('dist/styles.css',s+'\n'+back(blk))
 c=rd('inner.css'); wr('dist/inner.css',git('inner.css')+'\n'+back(c[c.index('/* Акции */'):]))
