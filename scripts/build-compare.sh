@@ -3,7 +3,9 @@
 set -e
 cd "$(dirname "$0")/.."
 V1=${V1:-8183324}
+LINK=$(mktemp -d); [ -d dist/.vercel ] && cp -R dist/.vercel "$LINK/"
 rm -rf dist && mkdir -p dist/v2
+[ -d "$LINK/.vercel" ] && cp -R "$LINK/.vercel" dist/
 git archive "$V1" | tar -x -C dist --exclude=package.json
 for f in index.html app.js content.js inner.js inner.css styles.css about blog contacts doctors documents prices promo services public; do cp -R "$f" dist/v2/; done
 python3 - <<'PY'
@@ -17,4 +19,4 @@ for f in glob.glob('dist/v2/**/*',recursive=True):
     if f.endswith('.html'): s=s.replace('<meta charset="UTF-8"','<meta name="robots" content="noindex"><meta charset="UTF-8"',1)
     open(f,'w').write(s)
 PY
-echo '{"redirects":[{"source":"/v2","destination":"/v2/"}]}' > dist/vercel.json
+echo '{"outputDirectory":".","buildCommand":"","framework":null,"redirects":[{"source":"/v2","destination":"/v2/"}]}' > dist/vercel.json
