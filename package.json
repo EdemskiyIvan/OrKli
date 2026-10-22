@@ -1,14 +1,24 @@
 {
   "name": "orkli-med",
-  "version": "1.0.0",
-  "description": "Главная страница медицинской клиники ОрКли",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Сайт многопрофильной клиники ОрКли с CMS",
   "scripts": {
-    "dev": "python3 -m http.server 5173",
-    "start": "python3 -m http.server 5173",
-    "pages": "node scripts/gen-pages.mjs"
+    "dev": "next dev -p 5173",
+    "build": "next build",
+    "start": "next start -p 5173"
   },
-  "keywords": [],
-  "author": "",
-  "license": "UNLICENSED",
-  "private": true
+  "dependencies": {
+    "@vercel/blob": "^2.8.0",
+    "next": "16.3.5",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
 }
