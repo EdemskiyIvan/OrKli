@@ -286,3 +286,13 @@ html.a11y .a11y-panel .sch-bw, html.a11y .a11y-panel .sch-wb, html.a11y .a11y-pa
 .footer-docs { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .footer-docs a { color: #8aa8c4; text-decoration: underline; text-underline-offset: 3px; }
 .footer-docs a:hover, .footer-top a:hover { color: #8cc6f4; }
+
+/* Фото врачей: кадр 4:5 целиком (портреты выровнены по линии глаз), без обрезки */
+.doctor-photo, .staff-grid .doctor-photo { height: auto; aspect-ratio: 4 / 5; }
+.doctor-photo img { height: 100%; object-fit: cover; object-position: center; }
+.specialist-visual.has-photo { height: auto; aspect-ratio: 4 / 5; }
+.specialist-visual.has-photo img { object-position: center; }
+@media (max-width: 760px) {
+  .doctor-photo { height: auto; }
+  .specialist-visual.has-photo { min-height: 0; }
+}

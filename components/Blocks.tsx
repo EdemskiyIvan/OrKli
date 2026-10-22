@@ -75,7 +75,7 @@ export function DoctorCard({ d, c }: { d: Doctor; c: Content }) {
       <div className="doctor-card-copy">
         <span>{d.position}</span>
         <h3><Link href={`/doctors/${d.slug}/`}>{d.name}</Link></h3>
-        <p>{[d.degree, d.experience && `Стаж ${d.experience}`].filter(Boolean).join(' · ') || d.bio.split('. ')[0] + '.'}</p>
+        <p>{[d.degree, d.experience && `Стаж ${d.experience}`].filter(Boolean).join(' · ') || d.bio.split('. ')[0].replace(/\.$/, '') + '.'}</p>
         {svc.length > 0 && <div className="doctor-tags">{svc.slice(0, 3).map(n => <small key={n}>{n}</small>)}</div>}
         {d.group === 'doctor'
           ? <button className="text-button js-appointment" type="button" data-service={svc[0] || ''}>Записаться <span>→</span></button>
