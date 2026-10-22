@@ -113,7 +113,7 @@ export function LeadForm({ variant, form, title, text, services = [], defaultSer
       )}
       {withQuestion && <label>{services.length ? 'Комментарий' : 'Услуга или вопрос'}<textarea name="question" rows={3} maxLength={1000} placeholder={services.length ? 'Удобное время, вопрос врачу' : 'Например, консультация кардиолога'}></textarea></label>}
       <label className="hp" aria-hidden="true">Сайт<input name="website" tabIndex={-1} autoComplete="off" /></label>
-      <label className="consent"><input type="checkbox" required /><span>Я согласен(а) на <a href="/documents/soglasie/" target="_blank">обработку персональных данных</a> и ознакомлен(а) с <a href="/documents/politika-konfidencialnosti/" target="_blank">политикой</a>.</span></label>
+      <label className="consent"><input type="checkbox" required /><span>Я согласен(а) на <a href="/documents/soglasie/" target="_blank">обработку персональных данных</a> и ознакомлен(а) с <a href="/documents/politika-konfidencialnosti/" target="_blank">политикой конфиденциальности</a>.</span></label>
       <div ref={capRef} className="captcha-slot" />
       <button className="button" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Отправляем…' : 'Отправить заявку'} <span aria-hidden="true">↗</span></button>
       <p className={`form-feedback${status === 'error' ? ' is-error' : ''}`} role="status">{msg}</p>
