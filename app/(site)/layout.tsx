@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import { getContent } from '@/lib/store';
 import { Header } from '@/components/Header';
+import { servicesMenu } from '@/lib/site';
 import { Footer } from '@/components/Footer';
 import { AppointmentModal } from '@/components/AppointmentModal';
 import { SiteScripts } from '@/components/SiteScripts';
@@ -25,7 +26,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <>
       <a className="skip-link" href="#content">Перейти к содержанию</a>
-      <Header phone={s.phone} />
+      <Header phone={s.phone} menu={servicesMenu(c)} />
       <main id="content">{children}</main>
       <Footer content={c} />
       <nav className="mobile-cta" aria-label="Быстрые действия">

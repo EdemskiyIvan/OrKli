@@ -87,3 +87,18 @@ export function md(text: string): string {
 /** Текст FAQ/описаний без разметки — для JSON-LD и meta. */
 export const plain = (t: string) =>
   t.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/^#+\s*/gm, '').replace(/\*\*/g, '').replace(/^[-•]\s+/gm, '').replace(/\s+/g, ' ').trim();
+
+export interface MenuCol { title: string; items: { name: string; href: string }[] }
+
+/** Колонки выпадающего меню «Услуги» — собираются из услуг CMS по типу. */
+export function servicesMenu(c: Content): MenuCol[] {
+  const all = visible(c.services).sort((a, b) => a.order - b.order);
+  const link = (s: Service) => ({ name: s.name, href: serviceUrl(s) });
+  const consult = all.filter(s => !s.parent && s.kind === 'direction');
+  return [
+    { title: 'Консультации врачей', items: consult.slice(0, Math.ceil(consult.length / 2)).map(link) },
+    { title: ' ', items: consult.slice(Math.ceil(consult.length / 2)).map(link) },
+    { title: 'Диагностика', items: all.filter(s => s.kind === 'diagnostics').map(link) },
+    { title: 'Лечение и процедуры', items: [...all.filter(s => s.kind === 'procedure').map(link), { name: 'Все услуги', href: '/services/' }, { name: 'Цены', href: '/prices/' }, { name: 'Акции', href: '/promo/' }] },
+  ].filter(col => col.items.length);
+}

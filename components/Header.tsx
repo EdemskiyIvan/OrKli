@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { MenuCol } from '@/lib/site';
 import { A11yPanel } from './A11yPanel';
 
 const NAV = [
@@ -16,11 +17,20 @@ const NAV = [
   ['/contacts/', 'Контакты'],
 ] as const;
 
-export function Header({ phone }: { phone: string }) {
+export function Header({ phone, menu = [] }: { phone: string; menu?: MenuCol[] }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [a11y, setA11y] = useState(false);
-  useEffect(() => setOpen(false), [path]);
+  const [mega, setMega] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => { setOpen(false); setMega(false); }, [path]);
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setMega(false); };
+    document.addEventListener('keydown', k);
+    return () => document.removeEventListener('keydown', k);
+  }, []);
+  const show = () => { clearTimeout(timer.current); setMega(true); };
+  const hide = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setMega(false), 180); };
   const active = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
   const tel = 'tel:' + phone.replace(/[^\d+]/g, '');
   return (
@@ -31,7 +41,12 @@ export function Header({ phone }: { phone: string }) {
           <img className="brand-logo" src="/brand/logo.png" alt="Госпиталь ОрКли" width={855} height={1070} />
         </Link>
         <nav className="desktop-nav" aria-label="Главная навигация">
-          {NAV.map(([href, label]) => (
+          {NAV.map(([href, label]) => href === '/services/' && menu.length ? (
+            <span key={href} className="nav-drop" onMouseEnter={show} onMouseLeave={hide}>
+              <Link href={href} className={`${active(href) ? 'active' : ''}${mega ? ' is-open' : ''}`} aria-current={active(href) ? 'page' : undefined}
+                aria-expanded={mega} aria-haspopup="true" onFocus={show}>{label}<i aria-hidden="true">⌄</i></Link>
+            </span>
+          ) : (
             <Link key={href} href={href} className={active(href) ? 'active' : undefined} aria-current={active(href) ? 'page' : undefined}>{label}</Link>
           ))}
         </nav>
@@ -52,6 +67,24 @@ export function Header({ phone }: { phone: string }) {
       <nav className={`mobile-nav${open ? ' is-open' : ''}`} aria-label="Мобильная навигация">
         {NAV.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
       </nav>
+      {mega && (
+        <div className="mega" onMouseEnter={show} onMouseLeave={hide}>
+          <div className="container mega-inner">
+            {menu.map((col, i) => (
+              <div key={i} className="mega-col">
+                <p>{col.title}</p>
+                {col.items.map(it => <Link key={it.href + it.name} href={it.href} onClick={() => setMega(false)}>{it.name}</Link>)}
+              </div>
+            ))}
+            <div className="mega-help">
+              <span>Помощь с выбором</span>
+              <b>Не знаете, к какому врачу обратиться? Администратор подскажет, с чего начать.</b>
+              <button className="button js-appointment" type="button" onClick={() => setMega(false)}>Записаться <span aria-hidden="true">↗</span></button>
+              <a href={tel} data-goal="phone_click">{phone}</a>
+            </div>
+          </div>
+        </div>
+      )}
       {a11y && <A11yPanel onClose={() => setA11y(false)} />}
     </header>
   );

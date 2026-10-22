@@ -20,7 +20,7 @@ export function Footer({ content: c }: { content: Content }) {
           {social.length > 0 && <span className="footer-social">{social.map(([n, u]) => <a key={n} href={u} target="_blank" rel="noreferrer" data-goal={`social_${n}`}>{n}</a>)}</span>}
         </div>
       </div>
-      <div className="container footer-bottom"><span>© {s.legalName}, 1998–{new Date().getFullYear()}. Лицензия {s.license.split(',')[0]}</span><span>{s.footerNote}</span></div>
+      <div className="container footer-bottom"><span>© {s.legalName}, 1998–{new Date().getFullYear()}. Лицензия {s.license.split(',')[0]}</span><span>{s.footerNote}</span><a className="footer-dev" href="https://montas.io" target="_blank" rel="noopener">Разработка сайта — montas.io</a></div>
     </footer>
   );
 }

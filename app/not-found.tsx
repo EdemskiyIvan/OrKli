@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import { getContent } from '@/lib/store';
 import { Header } from '@/components/Header';
+import { servicesMenu } from '@/lib/site';
 import { Footer } from '@/components/Footer';
 
 export default async function NotFound() {
   const c = await getContent();
   return (
     <>
-      <Header phone={c.settings.phone} />
+      <Header phone={c.settings.phone} menu={servicesMenu(c)} />
       <main id="content">
         <section className="inner-hero">
           <div className="container">
