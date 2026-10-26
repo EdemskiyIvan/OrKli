@@ -116,9 +116,14 @@ export const doctors: Doctor[] = [
     bio: 'Стаж работы — 38 лет. Проводит диагностику аллергических заболеваний и нарушений иммунитета, подбирает лечение и рекомендации по профилактике.' }),
   d({ slug: 'dragomareckaya-lyudmila', name: 'Драгомарецкая Людмила Рафаиловна', position: 'Провизор, заведующая аптечным пунктом', group: 'staff', order: 19,
     bio: 'Руководит аптечным пунктом клиники.' }),
-  // Нет в списке врачей от клиники — скрыты, фото не используются.
-  d({ slug: 'sbratova-elena', name: 'Сбратова Елена Николаевна', position: 'Старший менеджер', group: 'staff', hidden: true, photo: undefined, order: 50,
+  // Нет в новом списке клиники — оставлены прежние данные (со старого сайта / по
+  // подписи файла фото), ждут уточнения у клиники.
+  d({ slug: 'sbratova-elena', name: 'Сбратова Елена Николаевна', position: 'Старший менеджер', group: 'staff', order: 50,
     bio: 'Отвечает за запись пациентов и организацию визита в клинику.' }),
-  d({ slug: 'prihodko-anastasiya', name: 'Приходько Анастасия Валентиновна', position: 'Менеджер', group: 'staff', hidden: true, photo: undefined, order: 51,
+  d({ slug: 'prihodko-anastasiya', name: 'Приходько Анастасия Валентиновна', position: 'Менеджер', group: 'staff', order: 51,
     bio: 'Помогает пациентам с записью, отвечает на вопросы о подготовке и стоимости услуг.' }),
+  d({ slug: 'akulovich', name: 'Акулович А. В.', position: 'Специалист клиники', group: 'staff', order: 52 }),
+  d({ slug: 'vasileva', name: 'Васильева Л. В.', position: 'Специалист клиники', group: 'staff', order: 53 }),
+  d({ slug: 'kitacheva', name: 'Китачева О. А.', position: 'Специалист клиники', group: 'staff', order: 54 }),
+  d({ slug: 'medsestra', name: 'Медицинская сестра', position: 'Медицинская сестра', group: 'staff', order: 55 }),
 ];
