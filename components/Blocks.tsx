@@ -103,6 +103,7 @@ export function PromoCard({ p }: { p: Promo }) {
       <h3>{p.title}</h3>
       <p>{p.lead}</p>
       <ul>{p.includes.map(i => <li key={i}>{i}</li>)}</ul>
+      {p.price && <strong className="promo-price">{p.price.split(' с ')[0]}</strong>}
       <b>Подробнее <i>→</i></b>
     </Link>
   );
