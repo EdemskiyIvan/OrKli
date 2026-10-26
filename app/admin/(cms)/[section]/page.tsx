@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { requireAuth } from '@/lib/auth';
 import { getContentFresh, listLeads } from '@/lib/store';
 import { audit } from '@/lib/seo-audit';
 import { CollectionEditor, ObjectEditor, PagesSeoEditor } from '@/components/admin/Editors';
@@ -80,6 +81,7 @@ const BLANK: Record<string, Record<string, unknown>> = {
 export default async function Section({ params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;
   if (!TITLES[section]) notFound();
+  await requireAuth(section === 'leads' ? 'leads' : 'admin');
   const c = await getContentFresh();
   const ctx = {
     services: c.services.map(s => ({ value: s.slug, label: s.parent ? `— ${s.name}` : s.name })),

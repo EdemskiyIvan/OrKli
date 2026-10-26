@@ -7,9 +7,10 @@ import { seed } from '@/lib/seed';
 import type { Content, Lead } from '@/lib/types';
 
 export async function login(_: { error: string }, fd: FormData) {
-  if (!checkPassword(String(fd.get('login') || ''), String(fd.get('password') || ''))) return { error: 'Неверный логин или пароль' };
-  await startSession();
-  redirect('/admin/');
+  const role = checkPassword(String(fd.get('login') || ''), String(fd.get('password') || ''));
+  if (!role) return { error: 'Неверный логин или пароль' };
+  await startSession(role);
+  redirect(role === 'admin' ? '/admin/' : '/admin/leads/');
 }
 
 export async function logout() {
@@ -48,11 +49,11 @@ export async function resetSection(key: Key) {
 }
 
 export async function setLeadStatus(id: string, status: Lead['status']) {
-  await requireAuth();
+  await requireAuth('leads');
   await updateLead(id, status);
 }
 
 export async function removeLead(id: string) {
-  await requireAuth();
+  await requireAuth('leads');
   await deleteLead(id);
 }

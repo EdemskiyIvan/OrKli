@@ -2,8 +2,10 @@ import Link from 'next/link';
 import { getContentFresh, listLeads } from '@/lib/store';
 import { audit } from '@/lib/seo-audit';
 import { visible } from '@/lib/site';
+import { requireAuth } from '@/lib/auth';
 
 export default async function Dashboard() {
+  await requireAuth();
   const [c, leads] = await Promise.all([getContentFresh(), listLeads()]);
   const issues = audit(c);
   const fresh = leads.filter(l => l.status === 'new');

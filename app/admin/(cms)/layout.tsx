@@ -21,12 +21,13 @@ const NAV: [string, string][] = [
 ];
 
 export default async function CmsLayout({ children }: { children: React.ReactNode }) {
-  await requireAuth();
+  const role = await requireAuth('leads');
+  const nav = role === 'admin' ? NAV : NAV.filter(([k]) => k === 'leads');
   return (
     <div className="cms-shell">
       <aside className="cms-side">
-        <Link href="/admin/" className="cms-brand">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/brand/logo.png" alt="" height={44} /><span>ОрКли · CMS</span></Link>
-        <nav>{NAV.map(([k, l]) => <Link key={k} href={`/admin/${k ? k + '/' : ''}`}>{l}</Link>)}</nav>
+        <Link href={role === 'admin' ? '/admin/' : '/admin/leads/'} className="cms-brand">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/brand/logo.png" alt="" height={44} /><span>ОрКли · CMS</span></Link>
+        <nav>{nav.map(([k, l]) => <Link key={k} href={`/admin/${k ? k + '/' : ''}`}>{l}</Link>)}</nav>
         <div className="cms-side-foot">
           <a href="/" target="_blank" rel="noreferrer">Открыть сайт ↗</a>
           <form action={logout}><button className="cms-link">Выйти</button></form>
