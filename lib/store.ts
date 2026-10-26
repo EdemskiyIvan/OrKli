@@ -3,6 +3,7 @@ import { list, put, del } from '@vercel/blob';
 import { unstable_cache, updateTag } from 'next/cache';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import type { Content, Lead } from './types';
 import { seed } from './seed';
 
@@ -56,7 +57,8 @@ function merge(stored: Partial<Content> | null): Content {
 
 export const getContent = unstable_cache(
   async () => merge((await readRaw('content')) as Partial<Content> | null),
-  ['content'],
+  // Хэш seed в ключе: после деплоя с новым стартовым контентом кэш не отдаёт старый.
+  ['content', createHash('sha1').update(JSON.stringify(seed)).digest('hex').slice(0, 12)],
   { tags: ['content'] },
 );
 

@@ -24,7 +24,7 @@ export default async function Home() {
   const dirs = directions(c);
   const popular = dirs.filter(d => d.popular).slice(0, 4);
   const diag = ['laboratornaya-diagnostika', 'uzi', 'ekg-holter', 'medicinskie-obsledovaniya'].map(slug => c.services.find(x => x.slug === slug)).filter(x => x && !x.hidden);
-  const team = visible(c.doctors).filter(d => d.group === 'doctor').sort((a, b) => a.order - b.order).slice(0, 6);
+  const team = visible(c.doctors).filter(d => d.group === 'doctor' && d.photo).sort((a, b) => a.order - b.order).slice(0, 6);
   const promos = visible(c.promos).slice(0, 2);
   const articles = visible(c.articles).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   const docs = visible(c.documents).sort((a, b) => a.order - b.order);
