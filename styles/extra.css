@@ -300,3 +300,4 @@ html.a11y .a11y-panel .sch-bw, html.a11y .a11y-panel .sch-wb, html.a11y .a11y-pa
 /* Цена акции на карточке */
 .promo-card .promo-price { display: block; margin: -8px 0 18px; font-size: 28px; line-height: 1; letter-spacing: -.04em; color: var(--ink); }
 .promo-card:first-child .promo-price { color: white; }
+.gallery figure.span2 { grid-column: span 2; }

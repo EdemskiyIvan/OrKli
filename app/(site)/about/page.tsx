@@ -40,7 +40,7 @@ export default async function AboutPage() {
       <section className="gallery-section" aria-label="Фотографии клиники">
         <div className="container gallery">
           {a.gallery.map((g, i) => (
-            <figure key={g.src} className={i === 0 ? 'wide' : undefined}>
+            <figure key={g.src} className={i === 0 ? 'wide' : i === a.gallery.length - 1 && (a.gallery.length + 3) % 3 === 2 ? 'span2' : undefined}>
               <Image src={g.src} alt={g.alt} fill sizes="(max-width: 760px) 100vw, 33vw" />
               <figcaption>{g.alt}</figcaption>
             </figure>
