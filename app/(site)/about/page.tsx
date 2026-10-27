@@ -29,7 +29,7 @@ export default async function AboutPage() {
             <h2>Медицинская помощь<br /><em>в понятном формате</em></h2>
             <div className="about-stats">
               <div><b>1998</b><span>год основания</span></div>
-              <div><b>{directions(c).length}</b><span>направлений</span></div>
+              <div><b>19</b><span>направлений</span></div>
               <div><b>{visible(c.doctors).filter(d => d.group === 'doctor').length}</b><span>врачей</span></div>
             </div>
           </div>
