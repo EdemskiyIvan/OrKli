@@ -8,8 +8,8 @@ import { promos, articles } from './blog';
 export const settings: Settings = {
   siteName: 'ОрКли',
   legalName: 'ООО «Госпиталь «ОрКли»',
-  siteUrl: 'https://orkli.vercel.app',
-  indexing: false,
+  siteUrl: 'https://orkli.ru',
+  indexing: true,
   phone: '+7 (812) 321-08-12',
   phone2: '+7 (812) 448-64-82',
   fax: '+7 (812) 328-71-54',
