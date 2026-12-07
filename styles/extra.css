@@ -301,5 +301,4 @@ html.a11y .a11y-panel .sch-bw, html.a11y .a11y-panel .sch-wb, html.a11y .a11y-pa
 .promo-card .promo-price { display: block; margin: -8px 0 18px; font-size: 28px; line-height: 1; letter-spacing: -.04em; color: var(--ink); }
 .promo-card:first-child .promo-price { color: white; }
 .gallery figure.span2 { grid-column: span 2; }
-.captcha-note { margin: 10px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted); }
-.captcha-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.js-form .button + .consent { margin: 14px 0 0; font-size: 12px; }

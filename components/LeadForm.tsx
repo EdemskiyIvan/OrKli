@@ -59,6 +59,7 @@ export function LeadForm({ variant, form, title, text, services = [], defaultSer
       if (!alive || !window.smartCaptcha || !capRef.current) return;
       widget.current = window.smartCaptcha.render(capRef.current, {
         sitekey: captchaKey, invisible: true, hideShield: true, hl: 'ru',
+        test: new URLSearchParams(location.search).has('captcha-test'), // показать задание для проверки
         callback: (token: string) => resolver.current?.(token),
       });
     }).catch(() => { /* без капчи форма всё равно защищена ловушкой и проверкой времени */ });
@@ -113,10 +114,9 @@ export function LeadForm({ variant, form, title, text, services = [], defaultSer
       )}
       {withQuestion && <label>{services.length ? 'Комментарий' : 'Услуга или вопрос'}<textarea name="question" rows={3} maxLength={1000} placeholder={services.length ? 'Удобное время, вопрос врачу' : 'Например, консультация кардиолога'}></textarea></label>}
       <label className="hp" aria-hidden="true">Сайт<input name="website" tabIndex={-1} autoComplete="off" /></label>
-      <label className="consent"><input type="checkbox" required /><span>Я согласен(а) на <a href="/documents/soglasie/" target="_blank">обработку персональных данных</a> и ознакомлен(а) с <a href="/documents/politika-konfidencialnosti/" target="_blank">политикой конфиденциальности</a>.</span></label>
       <div ref={capRef} className="captcha-slot" />
       <button className="button" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Отправляем…' : 'Отправить заявку'} <span aria-hidden="true">↗</span></button>
-      {captchaKey && <p className="captcha-note">Форма защищена Yandex SmartCaptcha. <a href="https://yandex.ru/legal/smartcaptcha_notice/" target="_blank" rel="noopener">Условия обработки данных</a></p>}
+      <label className="consent"><input type="checkbox" required /><span>Я согласен(а) на <a href="/documents/soglasie/" target="_blank">обработку персональных данных</a> и ознакомлен(а) с <a href="/documents/politika-konfidencialnosti/" target="_blank">политикой конфиденциальности</a>.{captchaKey && <> Форма защищена Yandex SmartCaptcha, <a href="https://yandex.ru/legal/smartcaptcha_notice/" target="_blank" rel="noopener">условия обработки данных</a>.</>}</span></label>
       <p className={`form-feedback${status === 'error' ? ' is-error' : ''}`} role="status">{msg}</p>
     </form>
   );
