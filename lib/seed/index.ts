@@ -37,7 +37,7 @@ export const settings: Settings = {
   telegram: '',
   max: '',
   metrikaId: '',
-  smartCaptchaKey: '',
+  smartCaptchaKey: 'ysc1_XAovGAbTxtxJouKTiqiJfhajUMNVRzJsrG7dAlt23675f9cc',
   notifyEmails: 'info@orkli.ru',
   telegramChatId: '',
   maxChatId: '',
