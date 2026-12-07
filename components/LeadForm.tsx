@@ -116,6 +116,7 @@ export function LeadForm({ variant, form, title, text, services = [], defaultSer
       <label className="consent"><input type="checkbox" required /><span>Я согласен(а) на <a href="/documents/soglasie/" target="_blank">обработку персональных данных</a> и ознакомлен(а) с <a href="/documents/politika-konfidencialnosti/" target="_blank">политикой конфиденциальности</a>.</span></label>
       <div ref={capRef} className="captcha-slot" />
       <button className="button" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Отправляем…' : 'Отправить заявку'} <span aria-hidden="true">↗</span></button>
+      {captchaKey && <p className="captcha-note">Форма защищена Yandex SmartCaptcha. <a href="https://yandex.ru/legal/smartcaptcha_notice/" target="_blank" rel="noopener">Условия обработки данных</a></p>}
       <p className={`form-feedback${status === 'error' ? ' is-error' : ''}`} role="status">{msg}</p>
     </form>
   );
