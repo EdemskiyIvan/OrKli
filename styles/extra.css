@@ -302,3 +302,17 @@ html.a11y .a11y-panel .sch-bw, html.a11y .a11y-panel .sch-wb, html.a11y .a11y-pa
 .promo-card:first-child .promo-price { color: white; }
 .gallery figure.span2 { grid-column: span 2; }
 .js-form .button + .consent { margin: 14px 0 0; font-size: 12px; }
+
+/* Попап «Записаться»: поля по одной линии с заголовком, кнопка во всю ширину, без пустоты снизу */
+.modal-card { padding: 36px 36px 28px; }
+.modal-card .eyebrow { margin-bottom: 10px; }
+.modal-card h2 { font-size: 30px; line-height: 1.1; margin-bottom: 22px; padding-right: 24px; }
+.modal-form { padding: 0; }
+.modal-form label { margin-bottom: 14px; }
+.modal-form .button { width: 100%; justify-content: center; margin-top: 8px; }
+.modal-card .modal-form .consent { margin: 12px 0 0; font-size: 11.5px; line-height: 1.45; }
+.modal-card .modal-form .form-feedback { margin: 0; }
+.modal-card .modal-form .form-feedback:not(:empty) { margin-top: 14px; font-size: 13px; }
+.modal-close { top: 14px; right: 14px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; font-size: 24px; color: var(--muted); transition: background .15s, color .15s; }
+.modal-close:hover { background: #eef4fa; color: var(--ink); }
+@media (max-width: 760px) { .modal-card { padding: 30px 22px 22px; } .modal-card h2 { font-size: 26px; } }
